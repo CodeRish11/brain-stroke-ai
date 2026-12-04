@@ -1,0 +1,13 @@
+{
+  "model_version": "unconfigured",
+  "labels": [],
+  "input_size": [
+    224,
+    224
+  ],
+  "grayscale": false,
+  "mean": [],
+  "std": [],
+  "weights_path": "models/classification.pt",
+  "architecture": "<filled-by-ml-team>"
+}

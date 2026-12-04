@@ -1,0 +1,16 @@
+*.pyc
+__pycache__/
+.venv/
+node_modules/
+dist/
+.env
+*.pth
+*.pt
+*.onnx
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+backend/data/results/*
+!backend/data/results/.gitkeep
+frontend/tsconfig.tsbuildinfo
