@@ -8,9 +8,9 @@ Research prototype — **not a clinical diagnostic tool**. Outputs require profe
 | Dashboard, upload, validation, preview | Implemented |
 | FastAPI backend + health / model-status APIs | Implemented |
 | Image preprocessing | Implemented, **config-driven** — no dimensions/normalisation are assumed until `ml/config/model_config.json` is supplied by the ML team |
-| Classification inference | Interface implemented; **unavailable until a trained model + config are added** — the API returns `503 "Classification model is not configured yet."` and never fabricates a prediction |
-| Grad-CAM / segmentation | Interface + overlay utilities implemented; unavailable until a compatible model is configured. Grad-CAM is explainability, **not** a verified lesion boundary |
-| Evaluation dashboard | Implemented; shows metrics **only** if `ml/evaluation/metrics.json` exists |
+| Classification inference | ResNet18 classifier trained and evaluated on the guide-confirmed Kaggle Brain Stroke CT Dataset; backend integration in progress |
+| Grad-CAM / segmentation | Interface + overlay utilities implemented; Grad-CAM testing with the trained model in progress. Grad-CAM is explainability, **not** a verified lesion boundary |
+| Evaluation dashboard | Implemented; held-out test evaluation completed, dashboard metrics integration in progress |
 | Result history | Implemented (filesystem JSON store, anonymised UUIDs, no patient identifiers) |
 | Docker, tests, Swagger | Implemented |
 
