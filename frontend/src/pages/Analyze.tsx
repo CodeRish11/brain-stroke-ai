@@ -9,8 +9,8 @@ export default function Analyze() {
   function pick(f: File | undefined) {
     setError(""); setResult(null); if (!f) return;
     if (!/\.(png|jpe?g)$/i.test(f.name)) return setError("Unsupported file type. Please choose a PNG, JPG or JPEG image.");
-    if (f.size > MAX) return setError("File is larger than 10 MB.");
-    if (f.size === 0) return setError("File is empty.");
+    if (f.size > MAX) return setError("This image is larger than 10 MB. Please choose a smaller PNG, JPG or JPEG image.");
+    if (f.size === 0) return setError("This file is empty. Please choose a valid CT image.");
     setFile(f); const url = URL.createObjectURL(f); setPreview(url);
     const img = new Image(); img.onload = () => setDims(`${img.naturalWidth} × ${img.naturalHeight}px`); img.src = url;
   }
@@ -25,10 +25,11 @@ export default function Analyze() {
           <input ref={input} type="file" accept=".png,.jpg,.jpeg" className="hidden" onChange={e => pick(e.target.files?.[0])} />
           <p className="mt-3 text-xs text-slate-500">PNG, JPG, JPEG · max 10 MB · validated again on the server by content, not extension</p></div>
         {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+        {busy && <p role="status" className="mt-4 rounded-lg bg-blue-50 p-3 text-sm text-blue-700">Analyzing CT image… Please wait and do not remove or replace the image.</p>}
         {preview && <div className="mt-4 space-y-2"><img src={preview} alt="CT preview" className="max-h-80 w-full rounded-lg object-contain bg-slate-900" />
           <p className="text-sm text-slate-600">{file?.name} · {file ? (file.size / 1024).toFixed(1) : 0} KB · {dims}</p>
           <div className="flex gap-2"><button onClick={analyze} disabled={busy} className="rounded-lg bg-medblue px-5 py-2 font-medium text-white disabled:opacity-50">{busy ? "Analyzing…" : "Analyze CT Image"}</button>
-          <button onClick={() => { setFile(null); setPreview(""); setResult(null); }} className="rounded-lg border px-4 py-2">Remove / replace</button></div></div>}
+          <button onClick={() => { setFile(null); setPreview(""); setResult(null); }} disabled={busy} className="rounded-lg border px-4 py-2 disabled:opacity-50">Remove / replace</button></div></div>}
       </section>
       <section className="rounded-xl bg-white p-5 shadow-sm"><h2 className="mb-3 font-semibold text-navy">Classification result</h2>
         {!result ? <p className="text-sm text-slate-500">No result yet. If no trained model is configured, the server will say so — no prediction is ever fabricated.</p> :
